@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RenderLogo</title>
+    <meta
+      name="description"
+      content="Renderizador 3D de logos SVG en cristal: cualquier SVG, una sola tinta, extruido y biselado con three.js."
+    />
+    <link rel="stylesheet" href="/src/landing.css" />
+  </head>
+  <body class="site">
+    <main class="site-stage">
+      <div class="site-logo">
+        <canvas id="scene"></canvas>
+      </div>
+
+      <aside class="site-panel">
+        <header class="panel-head">
+          <p class="eyebrow">three.js · cristal</p>
+          <h1>RenderLogo</h1>
+          <p class="lead">
+            Cualquier SVG, una sola tinta. Se extruye, se bisela y se enciende como cristal sobre negro.
+          </p>
+        </header>
+
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="Cargar un SVG">
+          <p><strong>Arrastra un SVG</strong> aquí</p>
+          <p class="drop-sub">o pulsa para elegirlo</p>
+          <input id="file" type="file" accept=".svg,image/svg+xml" hidden />
+        </div>
+        <p class="status" id="status" role="status"></p>
+
+        <section class="controls" aria-label="Ajustes">
+          <label class="control">
+            <span>Velocidad</span>
+            <input id="speed" type="range" min="0" max="2" step="0.1" value="1" />
+          </label>
+          <label class="control">
+            <span>Bisel</span>
+            <input id="bevel" type="range" min="2" max="30" step="1" value="12" />
+          </label>
+          <button class="ghost" id="motion" type="button">Pausar</button>
+        </section>
+
+        <section class="examples" aria-label="Ejemplos">
+          <p class="examples-title">Ejemplos</p>
+          <div class="examples-list" id="examples"></div>
+        </section>
+
+        <footer class="panel-foot">
+          <a href="https://github.com/Jgm527/RenderLogo" target="_blank" rel="noreferrer">github.com/Jgm527/RenderLogo</a>
+        </footer>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/landing.js"></script>
+  </body>
+</html>
